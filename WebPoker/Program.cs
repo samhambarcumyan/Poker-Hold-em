@@ -54,8 +54,5 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-using (var context = new PokerDbContext())
-{
-    await context.Database.EnsureCreatedAsync();
-}
+
 app.Run();

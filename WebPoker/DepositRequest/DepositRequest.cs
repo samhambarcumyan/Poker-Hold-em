@@ -1,3 +1,3 @@
 ﻿namespace WebPoker.DepositRequest;
-public record DepositRequest(string UserId, string )
+public record DepositRequest(string UserId, decimal Amount);
 

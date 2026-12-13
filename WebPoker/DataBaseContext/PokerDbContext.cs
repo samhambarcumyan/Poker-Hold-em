@@ -11,7 +11,7 @@ namespace WebPoker.DataBaseContext
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(Environment.GetEnvironmentVariable("WEBPOKER_SQL") ?? "Server=LENOVO\\MSSQLSERVER02;Database=PokerDb;Trusted_Connection=True;TrustServerCertificate=True");
+            optionsBuilder.UseSqlServer(Environment.GetEnvironmentVariable("WEBPOKER_SQL") ?? "Server=LENOVO\\MSSQLSERVER02;Database=PokerDbDev;Trusted_Connection=True;TrustServerCertificate=True");
         }
     }
 }
