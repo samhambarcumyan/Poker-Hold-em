@@ -42,3 +42,5 @@ Read(1,"leave"); Read(1,"join"); Read(2,"join"); Read(1,"ready"); Read(2,"ready"
 Read(2,"leave");
 Check(table.Changes[1]==20 && table.Changes[2]==-20,"Leaving forfeits posted blind");
 Console.WriteLine("Table checks passed.");
+
+await PaymentChecks.RunAsync();
