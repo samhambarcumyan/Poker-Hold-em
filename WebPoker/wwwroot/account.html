@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My account · WebPoker</title>
     <link rel="stylesheet" href="/CssStyle/poker.css">
+    <link rel="stylesheet" href="/CssStyle/deposit.css">
     <script type="module" src="/account.js"></script>
 </head>
 <body>
@@ -21,7 +22,10 @@
                 <div><dt>Rating</dt><dd id="rating"></dd></div>
                 <div><dt>Wins</dt><dd id="wins"></dd></div>
             </dl>
-            <a class="join-table" href="/table.html">Join Table &#8599;</a>
+            <div class="table-actions">
+                <a class="join-table" href="/table.html">Join Table &#8599;</a>
+                <button type="button" id="add-chips" aria-haspopup="dialog" hidden>+ Add chips</button>
+            </div>
             <small id="table-note">Heads-up Hold’em · Account chips</small>
         </div></section>
         <section class="panel" aria-labelledby="settings">
@@ -42,5 +46,51 @@
             <p class="status" id="message" role="status"></p>
         </section>
     </main>
+    <dialog id="wallet" aria-labelledby="wallet-title">
+        <header>
+            <div class="chip-art" aria-hidden="true"><i></i><i></i><i>♠</i></div>
+            <span class="wallet-label">WebPoker &nbsp; / &nbsp; Practice bank</span>
+            <button type="button" id="wallet-close" aria-label="Close">×</button>
+            <h2 id="wallet-title" tabindex="-1">Add chips</h2>
+            <p>Balance <strong id="wallet-balance"></strong></p>
+        </header>
+        <div class="wallet-body">
+            <form id="deposit-form" autocomplete="off">
+                <label>Chips to add
+                    <input name="amount" type="number" inputmode="numeric" min="1" max="100000000" step="1" required value="1000">
+                </label>
+                <div class="presets" role="group" aria-label="Quick amounts">
+                    <button type="button" data-chips="500">500</button>
+                    <button type="button" data-chips="1000">1,000</button>
+                    <button type="button" data-chips="2500">2,500</button>
+                    <button type="button" data-chips="5000">5,000</button>
+                </div>
+                <div class="test-fields">
+                    <label>Test card ID<input name="bankCardId" type="number" min="1" max="2147483647" required inputmode="numeric" placeholder="e.g. 1"></label>
+                    <label>Test CVV<input name="cvv" type="password" autocomplete="off" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" required placeholder="•••"></label>
+                </div>
+                <small>Use a TEST- card from the training database. Never enter real card details.</small>
+                <div class="price"><span>1 chip = 1 AMD</span><strong id="wallet-total"></strong></div>
+                <button type="submit">Continue →</button>
+            </form>
+            <form id="confirm-form" hidden autocomplete="off">
+                <p id="payment-summary"></p>
+                <div class="price">Code expires in <strong role="timer" id="expiry"></strong></div>
+                <label>Confirmation code
+                    <input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="000000">
+                </label>
+                <small>Find ConfirmationCode in the training bank’s Transactions table for this ID</small>
+                <code id="payment-id"></code>
+                <button type="submit">Confirm deposit</button>
+                <button type="button" class="quiet" id="restart-payment">Start over</button>
+            </form>
+            <div id="deposit-success" hidden>
+                <strong id="chips-added"></strong>
+                <p id="wallet-result"></p>
+                <button type="button" id="wallet-done">Done</button>
+            </div>
+            <p id="wallet-error" role="alert"></p>
+        </div>
+    </dialog>
 </body>
 </html>

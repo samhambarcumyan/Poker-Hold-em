@@ -1,3 +1,4 @@
+using WebPoker.PaymentServices;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using WebPoker.DataBaseContext;
 using WebPoker.Models;
@@ -18,6 +19,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<PokerDbContext>();
+builder.Services.AddDbContext<BankDbContext>();
+builder.Services.AddScoped<PaymentMethod, CardPayment>();
 builder.Services.AddScoped<PlayerRepository>();
 builder.Services.AddScoped<IRepositoryReader<PlayerResponse>>(services => services.GetRequiredService<PlayerRepository>());
 builder.Services.AddScoped<IPlayerCreator>(services => services.GetRequiredService<PlayerRepository>());

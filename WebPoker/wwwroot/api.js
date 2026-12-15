@@ -1,4 +1,8 @@
-export async function api(path, method = "GET", body) {
+export function api(path, method = "GET", body) {
+    return request("/api/player" + path, method, body);
+}
+
+export async function request(path, method, body) {
     const options = { method, cache: "no-store", credentials: "same-origin" };
     if (body !== undefined) {
         options.headers = { "Content-Type": "application/json" };
@@ -6,7 +10,7 @@ export async function api(path, method = "GET", body) {
     }
     let response;
     try {
-        response = await fetch("/api/player" + path, options);
+        response = await fetch(path, options);
     } catch {
         throw new Error("Cannot reach the server. Please try again.");
     }
