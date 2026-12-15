@@ -21,7 +21,9 @@ In an empty training bank add a fictional card, for example:
     INSERT INTO dbo.Cards (CardNumber, ExpiresOn, Balance, CVV)
     OUTPUT inserted.Id VALUES ('TEST-DEMO', '20991231', 5000, '012');
 
-Sign in first, keep the session cookie and send JSON in Development:
+In Development, sign in and select Add chips next to Join Table. Enter the numeric test card ID and its three-digit test CVV. Use the transaction ID shown in the dialog to look up ConfirmationCode in the training database and enter it within three minutes. The account refreshes its balance after confirmation.
+
+To test the API directly, keep the session cookie and send JSON in Development:
 
 1. POST /api/payment/deposit with {"bankCardId":1,"amount":50,"cvv":"012"} using the returned card ID.
 2. Read the six-digit test code in the training database for the returned transactionId. Codes are stored in plaintext for this local exercise and expire after three minutes.

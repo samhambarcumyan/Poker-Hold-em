@@ -142,7 +142,7 @@ namespace WebPoker.Controllers
 
         [HttpGet("me")]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-        public async Task<IActionResult> Me()
+        public async Task<IActionResult> Me([FromServices] IWebHostEnvironment environment)
         {
             if (CurrentPlayerId is not int id) return Unauthorized();
             var player = await _updater.FindForUpdateAsync(id);
@@ -154,6 +154,7 @@ namespace WebPoker.Controllers
             return Ok(new
             {
                 player.Id, player.Nickname, player.Balance,
+                DepositsEnabled = environment.IsDevelopment(),
                 Points = player.Points.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 Rating = player.Raiting,
                 player.Wins,

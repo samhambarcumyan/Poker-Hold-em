@@ -1,12 +1,15 @@
+import { setupDeposits } from "./deposit.js";
 import { api } from "./api.js";
 
 const account = document.querySelector("#account");
 const loading = document.querySelector("#loading");
 const message = document.querySelector("#message");
 let player;
+setupDeposits(async () => showPlayer(await api("/me")));
 
 function showPlayer(profile) {
     player = profile;
+    document.querySelector("#add-chips").hidden = !profile.depositsEnabled;
     document.querySelector("#player-name").textContent = profile.nickname;
     document.querySelector("#balance").textContent = profile.balance.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
     document.querySelector("#player-id").textContent = profile.id;
